@@ -61,7 +61,7 @@ Protocol-based, injected through initializers and a small container exposed via 
 
 ## Data and backend
 
-AWS, defined as code with Amplify Gen 2 in `the-closet-select-backend` ([ADR 0006](adr/0006-aws-backend-with-amplify-gen2.md)), single region us-east-1 ([ADR 0007](adr/0007-single-region-us-east-1.md)).
+AWS, defined as code with Amplify Gen 2 in `the-closet-select-backend` ([ADR 0006](adr/0006-aws-backend-with-amplify-gen2.md)), single region us-east-2 ([ADR 0010](adr/0010-region-us-east-2-account-home-region.md), superseding ADR 0007).
 
 ```
 iPhone ── Apollo iOS (GraphQL) ──▶ AppSync ──▶ DynamoDB (owner-scoped)
