@@ -1,6 +1,6 @@
 # 7. Single AWS region: us-east-1
 
-- Status: Accepted
+- Status: Superseded by [ADR 0010](0010-region-us-east-2-account-home-region.md) (us-east-2, the account home region)
 - Date: 2026-11-26
 
 ## Context
