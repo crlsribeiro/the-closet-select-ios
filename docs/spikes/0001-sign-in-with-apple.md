@@ -40,14 +40,14 @@ iPhone                                   Backend (Amplify Gen 2)                
 ## Work items
 | # | Item | Status |
 |---|---|---|
-| 1 | Verify Apple identity tokens (signature, issuer, audience, expiry, nonce) — unit tested | ✅ backend `feat/apple-sign-in-spike` |
-| 2 | Build Apple client secret (ES256, kid, team, client id, ≤ 6 months) — unit tested | ✅ same branch |
+| 1 | Verify Apple identity tokens (signature, issuer, audience, expiry, nonce) — unit tested | ✅ backend PR #7 |
+| 2 | Build Apple client secret (ES256, kid, team, client id, ≤ 6 months) — unit tested | ✅ backend PR #7 |
 | 3 | Apple Developer: enable Sign in with Apple on the Dev App ID; create a Sign in with Apple key (.p8) | ⬜ owner |
 | 4 | Secrets: team id, key id, private key via Amplify `secret()` (SSM) | ⬜ |
-| 5 | Cognito custom auth triggers (define / create / verify) + pre sign-up | ⬜ |
-| 6 | Code → refresh token exchange; encrypted storage | ⬜ |
-| 7 | iOS test screen with the native button (Dev scheme, real device) | ⬜ |
-| 8 | Delete account: revoke + delete user | ⬜ |
+| 5 | Cognito custom auth triggers (define / create / verify) + pre sign-up | ✅ backend PR #8 |
+| 6 | Code → refresh token exchange (storage wiring pending item 4) | ✅ logic, backend PR #9 |
+| 7 | iOS: nonce, identity claims, backend contract, Dev-only spike screen | ✅ this PR (Cognito call after item 3) |
+| 8 | Delete account: revoke-then-forget logic | ✅ logic, backend PR #9 (API wiring pending) |
 
 ## Success criteria
 - Native button → user pool tokens on a real iPhone.
