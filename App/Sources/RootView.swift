@@ -24,6 +24,11 @@ struct RootView: View {
                 Text("root.tagline")
                     .font(.subheadline)
                     .foregroundStyle(AuraColor.textSecondary)
+
+                if environment == .dev {
+                    AppleSignInSpikeView()
+                        .padding(.top, 24)
+                }
             }
 
             if let badge = environment.badgeTitle {

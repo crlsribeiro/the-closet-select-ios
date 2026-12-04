@@ -15,7 +15,8 @@ func makeToken(payload: String) -> String {
 struct AppleIdentityClaimsTests {
     @Test("Given an Apple token, then it reads the Apple user id and e-mail")
     func readsUserIdAndEmail() throws {
-        let token = makeToken(payload: #"{"sub":"001234.abc.5678","email":"g@privaterelay.appleid.com","is_private_email":"true"}"#)
+        let payload = #"{"sub":"001234.abc.5678","email":"g@privaterelay.appleid.com","is_private_email":"true"}"#
+        let token = makeToken(payload: payload)
 
         let claims = try AppleIdentityClaims(identityToken: token)
 
@@ -26,7 +27,9 @@ struct AppleIdentityClaimsTests {
 
     @Test("Given is_private_email as a JSON boolean, then it is read too")
     func readsBooleanPrivateEmail() throws {
-        let claims = try AppleIdentityClaims(identityToken: makeToken(payload: #"{"sub":"a1","is_private_email":false}"#))
+        let token = makeToken(payload: #"{"sub":"a1","is_private_email":false}"#)
+
+        let claims = try AppleIdentityClaims(identityToken: token)
 
         #expect(!claims.isPrivateEmail)
         #expect(claims.email == nil)
@@ -41,7 +44,13 @@ struct AppleIdentityClaimsTests {
 
     @Test(
         "Given a malformed token, then it throws",
-        arguments: ["not-a-jwt", "a.b", "a.%%%.c", makeToken(payload: "not json"), makeToken(payload: #"{"email":"x"}"#)]
+        arguments: [
+            "not-a-jwt",
+            "a.b",
+            "a.%%%.c",
+            makeToken(payload: "not json"),
+            makeToken(payload: #"{"email":"x"}"#)
+        ]
     )
     func rejectsMalformedTokens(token: String) {
         #expect(throws: AppleSignInError.malformedIdentityToken) {

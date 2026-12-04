@@ -138,7 +138,7 @@ jobs:
           scripts/coverage/xccov-to-sonar.sh TestResults.xcresult > coverage/app.xml
       - name: Package tests with coverage (macOS, includes SwiftUI parts)
         run: |
-          for package in Core DesignSystem; do
+          for package in Core DesignSystem Auth; do
             swift test --force-resolved-versions --package-path "Packages/$package" --enable-code-coverage
             bin=$(swift build --force-resolved-versions --package-path "Packages/$package" --show-bin-path)
             name=$(echo "$package" | tr '[:upper:]' '[:lower:]')
